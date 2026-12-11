@@ -42,7 +42,6 @@
       git-crypt
       nix-prefetch-git
       mpv
-      karere
       cmus
       gccgo13
       go
@@ -61,7 +60,7 @@
       freecad
       keymapp
       mesa-demos
-      proton-vpn
+      unstable.proton-vpn
       xournalpp
       jdk17
       wineWow64Packages.staging 

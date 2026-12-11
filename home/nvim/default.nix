@@ -60,6 +60,7 @@ in
     '';
 
     plugins = with pkgs.vimPlugins; [
+      diffview-nvim
       haskell-tools-nvim
       vim-tmux-navigator
       vim-nix

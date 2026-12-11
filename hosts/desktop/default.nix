@@ -91,6 +91,7 @@
       enable = true;
       packages = [
         "org.kicad.KiCad"
+        "io.github.tobagin.karere"
         {
           appId = "org.ladybird.Ladybird";
           origin = "ladybird";
