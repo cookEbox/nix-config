@@ -224,3 +224,7 @@ vim.keymap.set("n", "<C-Left>", ":vertical resize -5<CR>", { silent = true })
 vim.keymap.set("n", "<C-Right>", ":vertical resize +5<CR>", { silent = true })
 vim.keymap.set("n", "<C-Up>", ":resize +5<CR>", { silent = true })
 vim.keymap.set("n", "<C-Down>", ":resize -5<CR>", { silent = true })
+
+vim.keymap.set("n", "<leader>sr", function()
+  require("spectre").open()
+end, { desc = "Search and replace" })

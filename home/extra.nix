@@ -14,7 +14,7 @@
           evolution-ews
         ];
       })
-      codex
+      unstable.codex
       zathura
       nftables
       figlet

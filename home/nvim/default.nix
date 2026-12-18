@@ -66,6 +66,7 @@ in
       vim-nix
       diffview-nvim
       plenary-nvim
+      nvim-spectre
       indentLine
       context-vim
       undotree
