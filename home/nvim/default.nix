@@ -66,7 +66,6 @@ in
       vim-nix
       diffview-nvim
       plenary-nvim
-      nvim-spectre
       indentLine
       context-vim
       undotree
@@ -78,6 +77,10 @@ in
       oil-nvim
       nvim-web-devicons
       nui-nvim
+
+      (luaPluginWithConfig grug-far-nvim ''
+        require("grug-far").setup({})
+      '')
 
       (luaPluginWithConfig goto-preview ''
         require("goto-preview").setup({

@@ -226,5 +226,9 @@ vim.keymap.set("n", "<C-Up>", ":resize +5<CR>", { silent = true })
 vim.keymap.set("n", "<C-Down>", ":resize -5<CR>", { silent = true })
 
 vim.keymap.set("n", "<leader>sr", function()
-  require("spectre").open()
-end, { desc = "Search and replace" })
+  require("grug-far").open({
+    prefills = {
+      flags = "--multiline --multiline-dotall",
+    },
+  })
+end, { desc = "Search and replace across files" })
