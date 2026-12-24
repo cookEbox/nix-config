@@ -44,8 +44,8 @@ let
       -m "$LE_EMAIL" \
       $EXTRA
 
-    # Reload nginx so it picks up renewed certs (safe even if unchanged)
-    sudo systemctl reload nginx-nix.service || sudo systemctl reload nginx || true
+    # Surface reload errors even if Certbot skipped issuance or logged a hook failure.
+    sudo systemctl reload nginx-nix.service
   '';
 in {
   app = { type = "app"; program = toString deployScript; };

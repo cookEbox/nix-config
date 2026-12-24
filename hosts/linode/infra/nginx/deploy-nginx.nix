@@ -12,6 +12,11 @@ let
     set -euo pipefail
 
     DOMAIN="''${1:?usage: deploy-nginx <domain>}"
+    # Only substitute a literal DNS name into the site files and root-owned hook.
+    if [[ ! "$DOMAIN" =~ ^[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+$ ]]; then
+      echo "Invalid domain: $DOMAIN" >&2
+      exit 2
+    fi
 
     # Build nginx from this flake and capture the output path
     NGINX_OUT="$(nix build --no-link --print-out-paths ${self}#nginx)"
@@ -80,6 +85,22 @@ let
     # Restart nginx
     sudo systemctl enable nginx-nix.service
     sudo systemctl restart nginx-nix.service
+
+    # The installed unit refers to a store path, but is outside the Nix store.
+    sudo ln -sfnT "$NGINX_OUT" /nix/var/nix/gcroots/nginx-nix.service
+
+    # The existing Certbot timer runs this hook only after successful issuance.
+    # Match the exact certificate directory used by this Nginx virtual host.
+    hook="$(mktemp)"
+    trap 'rm -f "$hook"' EXIT
+    cat > "$hook" <<EOF
+    #!/bin/sh
+    set -e
+    [ "\$RENEWED_LINEAGE" = "$CERT_DIR" ] || exit 0
+    exec /usr/bin/systemctl reload nginx-nix.service
+    EOF
+    sudo install -D -o root -g root -m 0755 "$hook" \
+      /etc/letsencrypt/renewal-hooks/deploy/50-reload-nginx-nix
 
     sudo systemctl --no-pager status nginx-nix.service
   '';
